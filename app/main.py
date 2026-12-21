@@ -12,6 +12,7 @@ from app.menu import get_menu
 from app.cart import CartError
 from app.routes_auth import router as auth_router
 from app.routes_cart import router as cart_router
+from app.routes_orders import router as orders_router
 
 
 @asynccontextmanager
@@ -23,6 +24,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
 app.include_router(auth_router)
 app.include_router(cart_router)
+app.include_router(orders_router)
 
 
 @app.exception_handler(CartError)
