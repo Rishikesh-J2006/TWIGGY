@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Depends, Query, HTTPException
+from fastapi import FastAPI, Depends, Query, HTTPException, Request
+from fastapi.responses import JSONResponse
 from sqlmodel import Session
 
 from app.db import init_db, get_session
@@ -8,18 +9,26 @@ from app.auth import get_current_user
 from app.models import User
 from app.search import search_restaurants
 from app.menu import get_menu
+from app.cart import CartError
 from app.routes_auth import router as auth_router
+from app.routes_cart import router as cart_router
 
 
 @asynccontextmanager
-async def lifespan(app):
+async def lifespan(app: FastAPI):
     init_db()
     yield
 
 
 app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
-
 app.include_router(auth_router)
+app.include_router(cart_router)
+
+
+@app.exception_handler(CartError)
+async def cart_error_handler(request: Request, exc: CartError):
+    return JSONResponse(status_code=exc.status,
+                        content={"error": {"code": exc.code, "message": exc.message}})
 
 
 @app.get("/health")
@@ -30,7 +39,7 @@ def health():
 @app.get("/api/restaurants")
 def api_search(
     city: str | None = None,
-    extra_allergens: list[str] = Query(default=[]),
+    extra_allergens: list[str] = Query(default=[]),  # can only make search stricter
     cuisine: str | None = None,
     max_price: int | None = None,
     min_rating: float | None = None,
@@ -40,27 +49,15 @@ def api_search(
     session: Session = Depends(get_session),
 ):
     return search_restaurants(
-        session,
-        city=city or user.city,
-        diet=user.diet,
-        allergens=list(user.allergens) + extra_allergens,
-        cuisine=cuisine,
-        max_price=max_price,
-        min_rating=min_rating,
-        max_eta=max_eta,
-        min_spice=min_spice,
-    )
+        session, city=city or user.city, diet=user.diet,
+        allergens=list(user.allergens) + extra_allergens, cuisine=cuisine,
+        max_price=max_price, min_rating=min_rating, max_eta=max_eta, min_spice=min_spice)
 
 
 @app.get("/api/restaurants/{restaurant_id}/menu")
-def api_menu(
-    restaurant_id: str,
-    user: User = Depends(get_current_user),
-    session: Session = Depends(get_session),
-):
+def api_menu(restaurant_id: str, user: User = Depends(get_current_user),
+             session: Session = Depends(get_session)):
     menu = get_menu(session, restaurant_id, user)
-
     if menu is None:
         raise HTTPException(404, "Restaurant not found")
-
     return menu
