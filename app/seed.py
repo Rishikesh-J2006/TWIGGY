@@ -20,7 +20,8 @@ def clean_allergens(a):
     return [x.strip().lower() for x in a]
 
 def main():
-    SQLModel.metadata.drop_all(engine)
+       tables = [Dish.__table__, Restaurant.__table__]
+    SQLModel.metadata.drop_all(engine, tables=tables)
     SQLModel.metadata.create_all(engine)
     restaurants = load("restaurants.json")
     dishes = load("dishes.json")

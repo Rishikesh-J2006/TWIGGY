@@ -1,26 +1,66 @@
-from fastapi import FastAPI, Depends, Query
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Depends, Query, HTTPException
 from sqlmodel import Session
+
 from app.db import init_db, get_session
+from app.auth import get_current_user
+from app.models import User
 from app.search import search_restaurants
+from app.menu import get_menu
+from app.routes_auth import router as auth_router
 
-app = FastAPI(title="Twiggy Commerce API")
 
-@app.on_event("startup")
-def startup():
+@asynccontextmanager
+async def lifespan(app):
     init_db()
+    yield
+
+
+app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
+
+app.include_router(auth_router)
+
 
 @app.get("/health")
 def health():
     return {"ok": True}
 
+
 @app.get("/api/restaurants")
 def api_search(
-    city: str, diet: str = "veg",
-    allergens: list[str] = Query(default=[]),
-    cuisine: str | None = None, max_price: int | None = None,
-    min_rating: float | None = None, max_eta: int | None = None,
-    min_spice: int | None = None, session: Session = Depends(get_session),
+    city: str | None = None,
+    extra_allergens: list[str] = Query(default=[]),
+    cuisine: str | None = None,
+    max_price: int | None = None,
+    min_rating: float | None = None,
+    max_eta: int | None = None,
+    min_spice: int | None = None,
+    user: User = Depends(get_current_user),
+    session: Session = Depends(get_session),
 ):
     return search_restaurants(
-        session, city=city, diet=diet, allergens=allergens, cuisine=cuisine,
-        max_price=max_price, min_rating=min_rating, max_eta=max_eta, min_spice=min_spice)
+        session,
+        city=city or user.city,
+        diet=user.diet,
+        allergens=list(user.allergens) + extra_allergens,
+        cuisine=cuisine,
+        max_price=max_price,
+        min_rating=min_rating,
+        max_eta=max_eta,
+        min_spice=min_spice,
+    )
+
+
+@app.get("/api/restaurants/{restaurant_id}/menu")
+def api_menu(
+    restaurant_id: str,
+    user: User = Depends(get_current_user),
+    session: Session = Depends(get_session),
+):
+    menu = get_menu(session, restaurant_id, user)
+
+    if menu is None:
+        raise HTTPException(404, "Restaurant not found")
+
+    return menu
