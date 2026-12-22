@@ -76,7 +76,7 @@ def add_item(session: Session, user: User, dish_id: str, quantity: int = 1,
         other_name = other.name if other else cart.restaurant_id
         raise CartError("different_restaurant",
                         f"The cart already has items from {other_name}. A cart holds one restaurant. "
-                        "Ask the user whether to clear the cart first.")
+                        "Ask the user whether to switch restaurants. If yes, remove the existing items one by one with add_to_cart(quantity=0, replace=true), then add the new dish.")
 
     new_qty = quantity if (replace or existing is None) else existing.quantity + quantity
     if new_qty > MAX_QTY:

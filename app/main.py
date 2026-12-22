@@ -13,12 +13,14 @@ from app.cart import CartError
 from app.routes_auth import router as auth_router
 from app.routes_cart import router as cart_router
 from app.routes_orders import router as orders_router
+from app.mcp_server import mcp, mcp_app
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
-    yield
+    async with mcp.session_manager.run():
+        yield
 
 
 app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
@@ -63,3 +65,7 @@ def api_menu(restaurant_id: str, user: User = Depends(get_current_user),
     if menu is None:
         raise HTTPException(404, "Restaurant not found")
     return menu
+
+
+# Must stay LAST: it catches everything the routes above did not, and serves /mcp.
+app.mount("/", mcp_app)
