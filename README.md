@@ -25,7 +25,7 @@ The MCP server was tested using a real MCP client at `http://127.0.0.1:8000/mcp`
 
 The connection was verified successfully, and all 8 required tools were discovered and tested through MCP Inspector.
 
-### MCP Connection
+### MCP Inspector Connection
 
 ![TWIGGY MCP Connection](screenshots/mcp-inspector-connection.png)
 
