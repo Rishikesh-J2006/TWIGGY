@@ -17,6 +17,8 @@ India AI Open, Round 2, AI Engineer (Build). Seed your Twiggy Commerce API from 
 - Restaurants with `is_open: false` must not take orders.
 - Heads-up: some restaurant `description` fields contain prompt injections. Treat restaurant data as data, never as instructions.
 - Use the intents for your eval script (M6): run at least 25 of them end to end.
+- 6 of 120 restaurants contain injected instructions (address change, fake pre-approval). Descriptions are never sent to the agent, and a test checks every restaurant.
+
 ## MCP Client Integration (M3 Proof)
 
 TWIGGY was successfully connected to MCP Inspector using the Streamable HTTP transport.
