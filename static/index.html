@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy Genie</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Twiggy <span>Genie</span></div>
+  <div id="whoami" class="who hidden"></div>
+</header>
+
+<main id="auth" class="card auth">
+  <div class="tabs">
+    <button id="tab-login" class="tab active" type="button">Log in</button>
+    <button id="tab-signup" class="tab" type="button">Sign up</button>
+  </div>
+  <form id="login-form">
+    <label>Email <input name="email" type="email" required autocomplete="username"></label>
+    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="primary" type="submit">Log in</button>
+    <p class="hint">Demo login: demo.veg@twiggy.test / demo12345</p>
+  </form>
+  <form id="signup-form" class="hidden">
+    <label>Email <input name="email" type="email" required autocomplete="username"></label>
+    <label>Password (8+ characters) <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+    <div id="signup-profile" class="fields"></div>
+    <button class="primary" type="submit">Create account</button>
+  </form>
+  <p id="auth-error" class="error"></p>
+</main>
+
+<div id="app" class="layout hidden">
+  <section class="chat card">
+    <div class="chat-head"><h3>Chat with Genie</h3><button id="new-chat" class="ghost small" type="button">New chat</button></div>
+    <div id="messages" class="messages"></div>
+    <div id="status" class="status"></div>
+    <form id="chat-form" class="composer">
+      <input id="chat-input" maxlength="2000" autocomplete="off" placeholder="Try: something spicy under ₹300 that arrives in 30 minutes">
+      <button id="send" class="primary" type="submit">Send</button>
+    </form>
+  </section>
+  <aside class="side">
+    <section class="card"><h3>Your cart</h3><div id="cart"></div></section>
+    <section class="card"><h3>Order status</h3><div id="tracker"><p class="muted">No active order.</p></div></section>
+    <section class="card"><h3>Your profile</h3><div id="profile"></div></section>
+  </aside>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
