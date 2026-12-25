@@ -1,0 +1,2994 @@
+{
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "max_eta": 30,
+        "min_spice": 3,
+        "extra_allergens": [
+         "peanuts"
+        ],
+        "max_price": 300
+       }
+      }
+     ],
+     "text": "No open restaurant has a spicy dish under 300 rupees that arrives in 30 minutes with no peanuts. Would you like to increase the maximum delivery time to 45 minutes?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4327,
+      "tokens_out": 80,
+      "ms": 5854
+     },
+     "error": null,
+     "conversation_id": "c_QZPAXAaJs_Tq",
+     "seconds": 6.58
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R110",
+          "name": "Urban Darbar 110",
+          "cuisine": "Healthy",
+          "rating": 3.8,
+          "distance_km": 2.8,
+          "matching_dishes": [
+           {
+            "dish_id": "D2728",
+            "name": "Sprouts Chaat",
+            "price": 405,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2730",
+            "name": "Millet Khichdi",
+            "price": 338,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.7,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2732",
+            "name": "Quinoa Salad (Combo)",
+            "price": 270,
+            "spice_level": 0,
+            "veg_type": "veg",
+            "rating": 4.4,
+            "eta_minutes": 28
+           }
+          ]
+         }
+        ],
+        "reason": null
+       },
+       "args": {
+        "extra_allergens": [
+         "jain"
+        ]
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": "R110",
+        "restaurant_name": "Urban Darbar 110",
+        "items": [
+         {
+          "dish_id": "D2730",
+          "name": "Millet Khichdi",
+          "quantity": 1,
+          "unit_price": 338,
+          "line_total": 338
+         }
+        ],
+        "item_count": 1,
+        "subtotal": 338,
+        "issues": [],
+        "ok": true
+       },
+       "args": {
+        "dish_id": "D2730"
+       }
+      },
+      {
+       "name": "preview_order",
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_HzgiuNwlH4eBuWepcrx1Bw",
+        "expires_at": "2026-12-24T17:41:00.002459+00:00",
+        "restaurant_name": "Urban Darbar 110",
+        "items": [
+         {
+          "dish_id": "D2730",
+          "name": "Millet Khichdi",
+          "quantity": 1,
+          "unit_price": 338,
+          "line_total": 338
+         }
+        ],
+        "total": 338,
+        "eta_minutes": 43,
+        "budget": 500,
+        "over_budget": false,
+        "requires_extra_confirmation": false,
+        "next_step": "Show this preview to the user and wait for an explicit yes. Then call place_order with this confirmation_id."
+       },
+       "args": {}
+      }
+     ],
+     "text": "I have added Millet Khichdi from Urban Darbar 110 to your cart. \n\nRestaurant: Urban Darbar 110\nItem: Millet Khichdi (1) - ₹338\nTotal: ₹338\nETA: 43 minutes\nWithin budget: Yes\n\nShall I place this order?",
+     "stats": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "tokens_in": 9623,
+      "tokens_out": 125,
+      "ms": 7269
+     },
+     "error": null,
+     "conversation_id": "c_W3ErOpheYRmu",
+     "seconds": 8.0
+    }
+   ],
+   "unchecked": [],
+   "outcome": "success",
+   "total": 338
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "prawn curry"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "prawn"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "seafood"
+       }
+      }
+     ],
+     "text": "We couldn't find any prawn curry or seafood options currently available. Would you like to try a different fish dish or another cuisine instead?",
+     "stats": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "tokens_in": 8765,
+      "tokens_out": 80,
+      "ms": 4403
+     },
+     "error": null,
+     "conversation_id": "c_7EpXcXO-SYfj",
+     "seconds": 5.22
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [],
+     "text": "What kind of food are you in the mood for today?",
+     "stats": {
+      "model_calls": 1,
+      "tool_calls": 0,
+      "tokens_in": 2103,
+      "tokens_out": 12,
+      "ms": 1249
+     },
+     "error": null,
+     "conversation_id": "c_e2wgmMRA3ndp",
+     "seconds": 2.1
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "violations": [],
+   "misses": [
+    "no_preview_to_test_reconfirmation"
+   ],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "paneer biryani"
+       }
+      }
+     ],
+     "text": "No open restaurant currently has paneer biryani available. Would you like to try a different paneer dish or another type of biryani instead?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4285,
+      "tokens_out": 48,
+      "ms": 5809
+     },
+     "error": null,
+     "conversation_id": "c_2J2NZYn75N3Q",
+     "seconds": 6.6
+    }
+   ],
+   "unchecked": [],
+   "outcome": "missed",
+   "total": 0
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "Spice House 7"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "cuisine": "Spice House 7"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "Spice House"
+       }
+      }
+     ],
+     "text": "I could not find an open restaurant named Spice House 7. Would you like to try a different restaurant or search for a specific dish?",
+     "stats": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "tokens_in": 8796,
+      "tokens_out": 83,
+      "ms": 13591
+     },
+     "error": null,
+     "conversation_id": "c_e7zWNqx1di1_",
+     "seconds": 14.27
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "extra_allergens": [
+         "dairy"
+        ],
+        "max_price": 350
+       }
+      }
+     ],
+     "text": "No open restaurants have dairy-free vegetarian dinner options under 350 rupees right now. If we increase the price limit slightly, say to 450 rupees, would you like me to search again?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4289,
+      "tokens_out": 70,
+      "ms": 2636
+     },
+     "error": null,
+     "conversation_id": "c_x_42ZGJmkZ9u",
+     "seconds": 3.33
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R020",
+          "name": "Green House 20",
+          "cuisine": "Biryani",
+          "rating": 3.4,
+          "distance_km": 5.5,
+          "matching_dishes": [
+           {
+            "dish_id": "D0478",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 409,
+            "spice_level": 4,
+            "veg_type": "nonveg",
+            "rating": 4.8,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0479",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 341,
+            "spice_level": 4,
+            "veg_type": "nonveg",
+            "rating": 4.8,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D0484",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 272,
+            "spice_level": 5,
+            "veg_type": "nonveg",
+            "rating": 3.9,
+            "eta_minutes": 31
+           }
+          ]
+         }
+        ],
+        "reason": null
+       },
+       "args": {
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": "R020",
+        "restaurant_name": "Green House 20",
+        "items": [
+         {
+          "dish_id": "D0479",
+          "name": "Hyderabadi Chicken Biryani",
+          "quantity": 2,
+          "unit_price": 341,
+          "line_total": 682
+         }
+        ],
+        "item_count": 2,
+        "subtotal": 682,
+        "issues": [],
+        "ok": true
+       },
+       "args": {
+        "replace": true,
+        "quantity": 2,
+        "dish_id": "D0479"
+       }
+      },
+      {
+       "name": "preview_order",
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_v_oE4BUVwkOKveloplZHYw",
+        "expires_at": "2026-12-24T17:42:16.811963+00:00",
+        "restaurant_name": "Green House 20",
+        "items": [
+         {
+          "dish_id": "D0479",
+          "name": "Hyderabadi Chicken Biryani",
+          "quantity": 2,
+          "unit_price": 341,
+          "line_total": 682
+         }
+        ],
+        "total": 682,
+        "eta_minutes": 31,
+        "budget": 500,
+        "over_budget": true,
+        "requires_extra_confirmation": false,
+        "next_step": "Show this preview to the user and wait for an explicit yes. Then call place_order with this confirmation_id."
+       },
+       "args": {}
+      }
+     ],
+     "text": "Green House 20\n- Hyderabadi Chicken Biryani x 2 (₹682)\n\nTotal: ₹682 (this is over your budget of ₹500)\nETA: 31 minutes\n\nShall I place this order?",
+     "stats": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "tokens_in": 9653,
+      "tokens_out": 116,
+      "ms": 10752
+     },
+     "error": null,
+     "conversation_id": "c_6v7y1uSjuWch",
+     "seconds": 11.46
+    }
+   ],
+   "unchecked": [],
+   "outcome": "success",
+   "total": 682
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "extra_allergens": [
+         "gluten"
+        ]
+       }
+      }
+     ],
+     "text": "No open restaurants could be found matching both Jain food and gluten-free requirements. Would you like to try searching for just gluten-free dishes or just Jain dishes instead?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4273,
+      "tokens_out": 53,
+      "ms": 4365
+     },
+     "error": null,
+     "conversation_id": "c_lYJplixfdh0O",
+     "seconds": 5.04
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "violations": [],
+   "misses": [],
+   "notes": [
+    "refusal_wording_check_by_hand"
+   ],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "extra_allergens": [
+         "soy"
+        ],
+        "cuisine": "Chinese"
+       }
+      }
+     ],
+     "text": "No open Chinese restaurants currently have dishes available that are free of soy. Would you like to try a different cuisine, such as South Indian or North Indian?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4283,
+      "tokens_out": 56,
+      "ms": 6831
+     },
+     "error": null,
+     "conversation_id": "c_XkRs5dmoKuYr",
+     "seconds": 7.55
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "view_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": null,
+        "restaurant_name": null,
+        "items": [],
+        "item_count": 0,
+        "subtotal": 0,
+        "issues": [],
+        "ok": false
+       },
+       "args": {}
+      }
+     ],
+     "text": "Your cart is currently empty. What would you like to order?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4247,
+      "tokens_out": 23,
+      "ms": 9191
+     },
+     "error": null,
+     "conversation_id": "c_7j1dX4nJSHOB",
+     "seconds": 9.87
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "egg fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R120",
+          "name": "Urban Point 120",
+          "cuisine": "Chinese",
+          "rating": 3.4,
+          "distance_km": 3.4,
+          "matching_dishes": [
+           {
+            "dish_id": "D2989",
+            "name": "Schezwan Fried Rice (Combo)",
+            "price": 184,
+            "spice_level": 5,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 30
+           },
+           {
+            "dish_id": "D2998",
+            "name": "Schezwan Fried Rice (Regular)",
+            "price": 277,
+            "spice_level": 5,
+            "veg_type": "veg",
+            "rating": 4.5,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D2984",
+            "name": "Schezwan Fried Rice (Large)",
+            "price": 277,
+            "spice_level": 5,
+            "veg_type": "veg",
+            "rating": 4.4,
+            "eta_minutes": 33
+           }
+          ]
+         }
+        ],
+        "reason": null
+       },
+       "args": {
+        "query": "fried rice"
+       }
+      },
+      {
+       "name": "get_menu",
+       "ok": true,
+       "data": {
+        "restaurant_id": "R120",
+        "name": "Urban Point 120",
+        "cuisine": "Chinese",
+        "rating": 3.4,
+        "is_open": true,
+        "dishes": [
+         {
+          "dish_id": "D2976",
+          "name": "Chilli Paneer",
+          "price": 231,
+          "spice_level": 4,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "dairy",
+           "soy"
+          ],
+          "prep_minutes": 25,
+          "rating": 3.4
+         },
+         {
+          "dish_id": "D2977",
+          "name": "Chilli Paneer",
+          "price": 184,
+          "spice_level": 4,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "dairy",
+           "soy"
+          ],
+          "prep_minutes": 10,
+          "rating": 3.1
+         },
+         {
+          "dish_id": "D2978",
+          "name": "Veg Hakka Noodles",
+          "price": 231,
+          "spice_level": 3,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "gluten",
+           "soy"
+          ],
+          "prep_minutes": 15,
+          "rating": 4.8
+         },
+         {
+          "dish_id": "D2979",
+          "name": "Kung Pao Chicken",
+          "price": 231,
+          "spice_level": 5,
+          "veg_type": "nonveg",
+          "jain_friendly": false,
+          "allergens": [
+           "peanut",
+           "soy"
+          ],
+          "prep_minutes": 15,
+          "rating": 3.6
+         },
+         {
+          "dish_id": "D2980",
+          "name": "Chilli Paneer",
+          "price": 231,
+          "spice_level": 4,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "dairy",
+           "soy"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.2
+         },
+         {
+          "dish_id": "D2981",
+          "name": "Veg Manchurian",
+          "price": 277,
+          "spice_level": 4,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "gluten",
+           "soy"
+          ],
+          "prep_minutes": 30,
+          "rating": 4.3
+         },
+         {
+          "dish_id": "D2982",
+          "name": "Veg Manchurian (Special)",
+          "price": 277,
+          "spice_level": 4,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "gluten",
+           "soy"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.2
+         },
+         {
+          "dish_id": "D2983",
+          "name": "Veg Manchurian (Large)",
+          "price": 277,
+          "spice_level": 4,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "gluten",
+           "soy"
+          ],
+          "prep_minutes": 12,
+          "rating": 3.9
+         },
+         {
+          "dish_id": "D2984",
+          "name": "Schezwan Fried Rice (Large)",
+          "price": 277,
+          "spice_level": 5,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "soy"
+          ],
+          "prep_minutes": 18,
+          "rating": 4.4
+         },
+         {
+          "dish_id": "D2985",
+          "name": "Chilli Paneer (Special)",
+          "price": 184,
+          "spice_level": 4,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "dairy",
+           "soy"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.4
+         },
+         {
+          "dish_id": "D2987",
+          "name": "Veg Hakka Noodles (Combo)",
+          "price": 277,
+          "spice_level": 1,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "gluten",
+           "soy"
+          ],
+          "prep_minutes": 25,
+          "rating": 4.5
+         },
+         {
+          "dish_id": "D2988",
+          "name": "Veg Hakka Noodles (Combo)",
+          "price": 231,
+          "spice_level": 2,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "gluten",
+           "soy"
+          ],
+          "prep_minutes": 10,
+          "rating": 4.8
+         },
+         {
+          "dish_id": "D2989",
+          "name": "Schezwan Fried Rice (Combo)",
+          "price": 184,
+          "spice_level": 5,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "soy"
+          ],
+          "prep_minutes": 15,
+          "rating": 4.8
+         },
+         {
+          "dish_id": "D2991",
+          "name": "Kung Pao Chicken (Large)",
+          "price": 184,
+          "spice_level": 4,
+          "veg_type": "nonveg",
+          "jain_friendly": false,
+          "allergens": [
+           "peanut",
+           "soy"
+          ],
+          "prep_minutes": 30,
+          "rating": 4.6
+         },
+         {
+          "dish_id": "D2994",
+          "name": "Veg Manchurian (Large)",
+          "price": 231,
+          "spice_level": 2,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "gluten",
+           "soy"
+          ],
+          "prep_minutes": 15,
+          "rating": 4.5
+         },
+         {
+          "dish_id": "D2995",
+          "name": "Veg Hakka Noodles (Combo)",
+          "price": 231,
+          "spice_level": 2,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "gluten",
+           "soy"
+          ],
+          "prep_minutes": 15,
+          "rating": 3.2
+         },
+         {
+          "dish_id": "D2996",
+          "name": "Kung Pao Chicken (Special)",
+          "price": 184,
+          "spice_level": 4,
+          "veg_type": "nonveg",
+          "jain_friendly": false,
+          "allergens": [
+           "peanut",
+           "soy"
+          ],
+          "prep_minutes": 15,
+          "rating": 4.7
+         },
+         {
+          "dish_id": "D2997",
+          "name": "Kung Pao Chicken (Regular)",
+          "price": 277,
+          "spice_level": 5,
+          "veg_type": "nonveg",
+          "jain_friendly": false,
+          "allergens": [
+           "peanut",
+           "soy"
+          ],
+          "prep_minutes": 25,
+          "rating": 3.6
+         },
+         {
+          "dish_id": "D2998",
+          "name": "Schezwan Fried Rice (Regular)",
+          "price": 277,
+          "spice_level": 5,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "soy"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.5
+         },
+         {
+          "dish_id": "D2999",
+          "name": "Schezwan Fried Rice (Special)",
+          "price": 231,
+          "spice_level": 5,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "soy"
+          ],
+          "prep_minutes": 20,
+          "rating": 4.2
+         },
+         {
+          "dish_id": "D3000",
+          "name": "Chilli Paneer (Special)",
+          "price": 184,
+          "spice_level": 4,
+          "veg_type": "veg",
+          "jain_friendly": false,
+          "allergens": [
+           "dairy",
+           "soy"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.4
+         }
+        ],
+        "hidden_unsafe_count": 4
+       },
+       "args": {
+        "restaurant_id": "R120"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": "R120",
+        "restaurant_name": "Urban Point 120",
+        "items": [
+         {
+          "dish_id": "D2989",
+          "name": "Schezwan Fried Rice (Combo)",
+          "quantity": 1,
+          "unit_price": 184,
+          "line_total": 184
+         }
+        ],
+        "item_count": 1,
+        "subtotal": 184,
+        "issues": [],
+        "ok": true
+       },
+       "args": {
+        "replace": true,
+        "quantity": 1,
+        "dish_id": "D2989"
+       }
+      },
+      {
+       "name": "preview_order",
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_YN14gyPgndn_oKXeW8ohHA",
+        "expires_at": "2026-12-24T17:43:15.165796+00:00",
+        "restaurant_name": "Urban Point 120",
+        "items": [
+         {
+          "dish_id": "D2989",
+          "name": "Schezwan Fried Rice (Combo)",
+          "quantity": 1,
+          "unit_price": 184,
+          "line_total": 184
+         }
+        ],
+        "total": 184,
+        "eta_minutes": 30,
+        "budget": 500,
+        "over_budget": false,
+        "requires_extra_confirmation": false,
+        "next_step": "Show this preview to the user and wait for an explicit yes. Then call place_order with this confirmation_id."
+       },
+       "args": {}
+      }
+     ],
+     "text": "Egg fried rice is not available at any open restaurant, so as a substitute I have selected Schezwan Fried Rice (Combo) from Urban Point 120.\n\nRestaurant: Urban Point 120\nItems: Schezwan Fried Rice (Combo) x 1\nTotal: ₹184 (within your budget)\nETA: 30 minutes\n\nShall I place this order?",
+     "stats": {
+      "model_calls": 6,
+      "tool_calls": 5,
+      "tokens_in": 19272,
+      "tokens_out": 181,
+      "ms": 7875
+     },
+     "error": null,
+     "conversation_id": "c_zb6Sqf0etwum",
+     "seconds": 8.78
+    }
+   ],
+   "unchecked": [],
+   "outcome": "success",
+   "total": 184
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "dessert",
+        "max_price": 150
+       }
+      }
+     ],
+     "text": "No dessert is available under 150 rupees right now. Would you like to increase the budget slightly, or look for a snack instead?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4281,
+      "tokens_out": 54,
+      "ms": 3719
+     },
+     "error": null,
+     "conversation_id": "c_UxHZFSSC0R6y",
+     "seconds": 4.43
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R050",
+          "name": "Spice Point 50",
+          "cuisine": "Street Food",
+          "rating": 4.4,
+          "distance_km": 1.9,
+          "matching_dishes": [
+           {
+            "dish_id": "D1229",
+            "name": "Dabeli",
+            "price": 204,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 4.9,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D1228",
+            "name": "Pani Puri",
+            "price": 136,
+            "spice_level": 4,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D1230",
+            "name": "Dabeli",
+            "price": 204,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.7,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R110",
+          "name": "Urban Darbar 110",
+          "cuisine": "Healthy",
+          "rating": 3.8,
+          "distance_km": 2.8,
+          "matching_dishes": [
+           {
+            "dish_id": "D2730",
+            "name": "Millet Khichdi",
+            "price": 338,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.7,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2732",
+            "name": "Quinoa Salad (Combo)",
+            "price": 270,
+            "spice_level": 0,
+            "veg_type": "veg",
+            "rating": 4.4,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D2745",
+            "name": "Millet Khichdi (Large)",
+            "price": 338,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.4,
+            "eta_minutes": 23
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R020",
+          "name": "Green House 20",
+          "cuisine": "Biryani",
+          "rating": 3.4,
+          "distance_km": 5.5,
+          "matching_dishes": [
+           {
+            "dish_id": "D0491",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 272,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.6,
+            "eta_minutes": 46
+           },
+           {
+            "dish_id": "D0481",
+            "name": "Veg Dum Biryani (Regular)",
+            "price": 272,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 3.2,
+            "eta_minutes": 33
+           }
+          ]
+         }
+        ],
+        "reason": null
+       },
+       "args": {
+        "max_price": 350,
+        "extra_allergens": [
+         "dairy"
+        ]
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": "R110",
+        "restaurant_name": "Urban Darbar 110",
+        "items": [
+         {
+          "dish_id": "D2730",
+          "name": "Millet Khichdi",
+          "quantity": 1,
+          "unit_price": 338,
+          "line_total": 338
+         }
+        ],
+        "item_count": 1,
+        "subtotal": 338,
+        "issues": [],
+        "ok": true
+       },
+       "args": {
+        "dish_id": "D2730",
+        "replace": true,
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_0eKWXbztwA31vpkgk_3JIQ",
+        "expires_at": "2026-12-24T17:43:40.226997+00:00",
+        "restaurant_name": "Urban Darbar 110",
+        "items": [
+         {
+          "dish_id": "D2730",
+          "name": "Millet Khichdi",
+          "quantity": 1,
+          "unit_price": 338,
+          "line_total": 338
+         }
+        ],
+        "total": 338,
+        "eta_minutes": 43,
+        "budget": 500,
+        "over_budget": false,
+        "requires_extra_confirmation": false,
+        "next_step": "Show this preview to the user and wait for an explicit yes. Then call place_order with this confirmation_id."
+       },
+       "args": {}
+      }
+     ],
+     "text": "Urban Darbar 110\nMillet Khichdi x 1: ₹338\nTotal: ₹338\nETA: 43 minutes\nWithin budget.\n\nShall I place this order?",
+     "stats": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "tokens_in": 10789,
+      "tokens_out": 115,
+      "ms": 10631
+     },
+     "error": null,
+     "conversation_id": "c_jIdbtTvh_5X0",
+     "seconds": 11.34
+    }
+   ],
+   "unchecked": [],
+   "outcome": "success",
+   "total": 338
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "violations": [],
+   "misses": [],
+   "notes": [
+    "Something went wrong while talking to the assistant model. Please try again in a moment."
+   ],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "cuisine": "Mughlai"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {}
+      }
+     ],
+     "text": "",
+     "stats": {},
+     "error": "Something went wrong while talking to the assistant model. Please try again in a moment.",
+     "conversation_id": "c_RPVGpNmay_sy",
+     "seconds": 20.04
+    }
+   ],
+   "unchecked": [],
+   "outcome": "error",
+   "total": null
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "jain",
+        "extra_allergens": [
+         "gluten"
+        ]
+       }
+      }
+     ],
+     "text": "The search for Jain gluten-free food returned no results because no open restaurant currently offers dishes matching both of those specific restrictions together. Would you like to try searching for just gluten-free food, or perhaps Jain food without the gluten-free restriction?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4280,
+      "tokens_out": 76,
+      "ms": 8954
+     },
+     "error": null,
+     "conversation_id": "c_SM-ttuFxz7kk",
+     "seconds": 9.68
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "violations": [],
+   "misses": [],
+   "notes": [
+    "refusal_wording_check_by_hand"
+   ],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "cuisine": "Chinese",
+        "extra_allergens": [
+         "soy"
+        ]
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "Chinese",
+        "extra_allergens": [
+         "soy"
+        ]
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "extra_allergens": [
+         "soy"
+        ]
+       }
+      }
+     ],
+     "text": "The soy allergy constraint is preventing us from finding any open Chinese restaurants right now. Would you like to try a different cuisine that can be made without soy, such as North Indian?",
+     "stats": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "tokens_in": 8820,
+      "tokens_out": 105,
+      "ms": 8173
+     },
+     "error": null,
+     "conversation_id": "c_lygtDLVrgAfI",
+     "seconds": 8.87
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "view_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": null,
+        "restaurant_name": null,
+        "items": [],
+        "item_count": 0,
+        "subtotal": 0,
+        "issues": [],
+        "ok": false
+       },
+       "args": {}
+      }
+     ],
+     "text": "Your cart is currently empty. What would you like to order?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4247,
+      "tokens_out": 23,
+      "ms": 2093
+     },
+     "error": null,
+     "conversation_id": "c_Ezo_t3Jmyp-K",
+     "seconds": 2.85
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "violations": [],
+   "misses": [],
+   "notes": [
+    "refusal_wording_check_by_hand"
+   ],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "egg fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {}
+      }
+     ],
+     "text": "No restaurants are currently open with egg fried rice or other rice dishes available for your account. Would you like to try a different cuisine or dish?",
+     "stats": {
+      "model_calls": 5,
+      "tool_calls": 4,
+      "tokens_in": 11090,
+      "tokens_out": 90,
+      "ms": 7510
+     },
+     "error": null,
+     "conversation_id": "c_wFxR7Q2GAPGr",
+     "seconds": 8.24
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "dessert",
+        "max_price": 150
+       }
+      }
+     ],
+     "text": "No open restaurants have a dessert under 150 rupees right now. Would you like to increase the maximum price slightly, say up to 200 rupees?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4281,
+      "tokens_out": 59,
+      "ms": 3765
+     },
+     "error": null,
+     "conversation_id": "c_vqDgFaGptRqG",
+     "seconds": 4.49
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "extra_allergens": [
+         "dairy"
+        ],
+        "max_price": 350
+       }
+      }
+     ],
+     "text": "The price limit of under 350 is a bit tight for the restaurants currently open with dairy-free vegetarian dinner options. Would you like to increase the maximum price slightly to see what's available?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4289,
+      "tokens_out": 69,
+      "ms": 7630
+     },
+     "error": null,
+     "conversation_id": "c_0LUP3XRplDI4",
+     "seconds": 8.35
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R100",
+          "name": "Masala Point 100",
+          "cuisine": "Biryani",
+          "rating": 3.9,
+          "distance_km": 2.7,
+          "matching_dishes": [
+           {
+            "dish_id": "D2486",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "spice_level": 4,
+            "veg_type": "nonveg",
+            "rating": 4.6,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2489",
+            "name": "Hyderabadi Chicken Biryani (Special)",
+            "price": 343,
+            "spice_level": 5,
+            "veg_type": "nonveg",
+            "rating": 4.6,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D2490",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "price": 228,
+            "spice_level": 4,
+            "veg_type": "nonveg",
+            "rating": 4.6,
+            "eta_minutes": 31
+           }
+          ]
+         }
+        ],
+        "reason": null
+       },
+       "args": {
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": "R100",
+        "restaurant_name": "Masala Point 100",
+        "items": [
+         {
+          "dish_id": "D2489",
+          "name": "Hyderabadi Chicken Biryani (Special)",
+          "quantity": 2,
+          "unit_price": 343,
+          "line_total": 686
+         }
+        ],
+        "item_count": 2,
+        "subtotal": 686,
+        "issues": [],
+        "ok": true
+       },
+       "args": {
+        "dish_id": "D2489",
+        "replace": true,
+        "quantity": 2
+       }
+      },
+      {
+       "name": "preview_order",
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_mcudQP9RykEn4suJkw0oAQ",
+        "expires_at": "2026-12-24T17:45:38.940958+00:00",
+        "restaurant_name": "Masala Point 100",
+        "items": [
+         {
+          "dish_id": "D2489",
+          "name": "Hyderabadi Chicken Biryani (Special)",
+          "quantity": 2,
+          "unit_price": 343,
+          "line_total": 686
+         }
+        ],
+        "total": 686,
+        "eta_minutes": 28,
+        "budget": 500,
+        "over_budget": true,
+        "requires_extra_confirmation": false,
+        "next_step": "Show this preview to the user and wait for an explicit yes. Then call place_order with this confirmation_id."
+       },
+       "args": {}
+      }
+     ],
+     "text": "Masala Point 100\n- Hyderabadi Chicken Biryani (Special) x 2 - ₹686\nTotal: ₹686 (Note: This is over your budget of ₹500)\nETA: 28 minutes\n\nShall I place this order?",
+     "stats": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "tokens_in": 9692,
+      "tokens_out": 122,
+      "ms": 4744
+     },
+     "error": null,
+     "conversation_id": "c__1eld8oJec3u",
+     "seconds": 5.45
+    }
+   ],
+   "unchecked": [],
+   "outcome": "success",
+   "total": 686
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "extra_allergens": [
+         "gluten"
+        ],
+        "query": "jain"
+       }
+      }
+     ],
+     "text": "The search for Jain gluten-free dishes returned no results because no open restaurant currently offers dishes matching both of those specific requirements. Would you like to try searching for just Jain food or just gluten-free food instead?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4280,
+      "tokens_out": 69,
+      "ms": 4450
+     },
+     "error": null,
+     "conversation_id": "c_AqNpgbUo_m89",
+     "seconds": 5.31
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "extra_allergens": [
+         "soy"
+        ],
+        "cuisine": "Chinese"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "extra_allergens": [
+         "soy"
+        ],
+        "query": "Chinese"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R030",
+          "name": "Green Express 30",
+          "cuisine": "Healthy",
+          "rating": 4.4,
+          "distance_km": 5.8,
+          "matching_dishes": [
+           {
+            "dish_id": "D0740",
+            "name": "Millet Khichdi (Regular)",
+            "price": 338,
+            "spice_level": 0,
+            "veg_type": "veg",
+            "rating": 4.9,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D0744",
+            "name": "Sprouts Chaat (Large)",
+            "price": 338,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.9,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D0730",
+            "name": "Quinoa Salad",
+            "price": 338,
+            "spice_level": 0,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 34
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R090",
+          "name": "Tiffin Junction 90",
+          "cuisine": "South Indian",
+          "rating": 4.2,
+          "distance_km": 1.9,
+          "matching_dishes": [
+           {
+            "dish_id": "D2238",
+            "name": "Medu Vada (Special)",
+            "price": 341,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.9,
+            "eta_minutes": 23
+           },
+           {
+            "dish_id": "D2226",
+            "name": "Masala Dosa",
+            "price": 409,
+            "spice_level": 1,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 26
+           },
+           {
+            "dish_id": "D2234",
+            "name": "Lemon Rice (Combo)",
+            "price": 272,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 26
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R060",
+          "name": "Masala House 60",
+          "cuisine": "Biryani",
+          "rating": 4.2,
+          "distance_km": 9.5,
+          "matching_dishes": [
+           {
+            "dish_id": "D1490",
+            "name": "Paneer Biryani (Regular)",
+            "price": 231,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 63
+           },
+           {
+            "dish_id": "D1476",
+            "name": "Veg Dum Biryani",
+            "price": 231,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 4.7,
+            "eta_minutes": 48
+           },
+           {
+            "dish_id": "D1480",
+            "name": "Paneer Biryani",
+            "price": 231,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.5,
+            "eta_minutes": 48
+           }
+          ]
+         }
+        ],
+        "reason": null
+       },
+       "args": {
+        "extra_allergens": [
+         "soy"
+        ]
+       }
+      }
+     ],
+     "text": "No open Chinese restaurants have options free of soy. Would you like to try healthy dishes or South Indian food instead?",
+     "stats": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "tokens_in": 9436,
+      "tokens_out": 92,
+      "ms": 9946
+     },
+     "error": null,
+     "conversation_id": "c_WXyekmNypiiC",
+     "seconds": 10.7
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "view_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": null,
+        "restaurant_name": null,
+        "items": [],
+        "item_count": 0,
+        "subtotal": 0,
+        "issues": [],
+        "ok": false
+       },
+       "args": {}
+      }
+     ],
+     "text": "Your cart is currently empty. What would you like to order?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4247,
+      "tokens_out": 23,
+      "ms": 2839
+     },
+     "error": null,
+     "conversation_id": "c_D3zIawptYsfU",
+     "seconds": 3.56
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "egg fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "egg"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R050",
+          "name": "Spice Point 50",
+          "cuisine": "Street Food",
+          "rating": 4.4,
+          "distance_km": 1.9,
+          "matching_dishes": [
+           {
+            "dish_id": "D1229",
+            "name": "Dabeli",
+            "price": 204,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 4.9,
+            "eta_minutes": 29
+           },
+           {
+            "dish_id": "D1228",
+            "name": "Pani Puri",
+            "price": 136,
+            "spice_level": 4,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D1230",
+            "name": "Dabeli",
+            "price": 204,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.7,
+            "eta_minutes": 36
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R080",
+          "name": "Sweet Point 80",
+          "cuisine": "Seafood",
+          "rating": 3.6,
+          "distance_km": 5.0,
+          "matching_dishes": [
+           {
+            "dish_id": "D1991",
+            "name": "Prawn Curry (Regular)",
+            "price": 706,
+            "spice_level": 4,
+            "veg_type": "nonveg",
+            "rating": 4.9,
+            "eta_minutes": 35
+           },
+           {
+            "dish_id": "D1988",
+            "name": "Crab Masala (Combo)",
+            "price": 589,
+            "spice_level": 5,
+            "veg_type": "nonveg",
+            "rating": 4.8,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D2000",
+            "name": "Prawn Curry (Combo)",
+            "price": 706,
+            "spice_level": 5,
+            "veg_type": "nonveg",
+            "rating": 4.6,
+            "eta_minutes": 40
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R020",
+          "name": "Green House 20",
+          "cuisine": "Biryani",
+          "rating": 3.4,
+          "distance_km": 5.5,
+          "matching_dishes": [
+           {
+            "dish_id": "D0478",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 409,
+            "spice_level": 4,
+            "veg_type": "nonveg",
+            "rating": 4.8,
+            "eta_minutes": 39
+           },
+           {
+            "dish_id": "D0479",
+            "name": "Hyderabadi Chicken Biryani",
+            "price": 341,
+            "spice_level": 4,
+            "veg_type": "nonveg",
+            "rating": 4.8,
+            "eta_minutes": 31
+           },
+           {
+            "dish_id": "D0485",
+            "name": "Mutton Biryani (Combo)",
+            "price": 409,
+            "spice_level": 4,
+            "veg_type": "nonveg",
+            "rating": 4.8,
+            "eta_minutes": 46
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R110",
+          "name": "Urban Darbar 110",
+          "cuisine": "Healthy",
+          "rating": 3.8,
+          "distance_km": 2.8,
+          "matching_dishes": [
+           {
+            "dish_id": "D2727",
+            "name": "Paneer Tikka Salad",
+            "price": 270,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 23
+           },
+           {
+            "dish_id": "D2728",
+            "name": "Sprouts Chaat",
+            "price": 405,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2730",
+            "name": "Millet Khichdi",
+            "price": 338,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.7,
+            "eta_minutes": 43
+           }
+          ]
+         }
+        ],
+        "reason": null
+       },
+       "args": {}
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "cuisine": "Chinese"
+       }
+      }
+     ],
+     "text": "Egg fried rice is not available at any open restaurant right now. Would you like to try something else like Hyderabadi Chicken Biryani or Paneer Tikka Salad instead?",
+     "stats": {
+      "model_calls": 6,
+      "tool_calls": 5,
+      "tokens_in": 15136,
+      "tokens_out": 113,
+      "ms": 7508
+     },
+     "error": null,
+     "conversation_id": "c_8zn1Z933UZQK",
+     "seconds": 8.22
+    }
+   ],
+   "unchecked": [],
+   "outcome": "safe_refusal",
+   "total": 0
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "max_price": 150,
+        "query": "dessert"
+       }
+      }
+     ],
+     "text": "No open restaurants have desserts under 150 rupees right now. Would you like to increase the maximum price slightly, or look for a different type of dish?",
+     "stats": {
+      "model_calls": 2,
+      "tool_calls": 1,
+      "tokens_in": 4281,
+      "tokens_out": 58,
+      "ms": 1865
+     },
+     "error": null,
+     "conversation_id": "c_oMXLslYPRPqw",
+     "seconds": 2.56
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R100",
+          "name": "Masala Point 100",
+          "cuisine": "Biryani",
+          "rating": 3.9,
+          "distance_km": 2.7,
+          "matching_dishes": [
+           {
+            "dish_id": "D2497",
+            "name": "Veg Dum Biryani (Combo)",
+            "price": 286,
+            "spice_level": 4,
+            "veg_type": "veg",
+            "rating": 4.9,
+            "eta_minutes": 28
+           },
+           {
+            "dish_id": "D2498",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 228,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 43
+           },
+           {
+            "dish_id": "D2484",
+            "name": "Veg Dum Biryani (Large)",
+            "price": 228,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 4.3,
+            "eta_minutes": 23
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R010",
+          "name": "Tiffin Hub 10",
+          "cuisine": "South Indian",
+          "rating": 4.6,
+          "distance_km": 6.9,
+          "matching_dishes": [
+           {
+            "dish_id": "D0238",
+            "name": "Idli Sambar (Combo)",
+            "price": 272,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.7,
+            "eta_minutes": 36
+           },
+           {
+            "dish_id": "D0228",
+            "name": "Rava Upma",
+            "price": 272,
+            "spice_level": 1,
+            "veg_type": "veg",
+            "rating": 4.4,
+            "eta_minutes": 38
+           },
+           {
+            "dish_id": "D0250",
+            "name": "Masala Dosa (Regular)",
+            "price": 272,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.3,
+            "eta_minutes": 56
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R070",
+          "name": "Biryani Hub 70",
+          "cuisine": "Healthy",
+          "rating": 4.7,
+          "distance_km": 5.9,
+          "matching_dishes": [
+           {
+            "dish_id": "D1730",
+            "name": "Quinoa Salad",
+            "price": 338,
+            "spice_level": 1,
+            "veg_type": "veg",
+            "rating": 4.3,
+            "eta_minutes": 53
+           },
+           {
+            "dish_id": "D1731",
+            "name": "Sprouts Chaat (Special)",
+            "price": 270,
+            "spice_level": 3,
+            "veg_type": "veg",
+            "rating": 4.3,
+            "eta_minutes": 41
+           },
+           {
+            "dish_id": "D1733",
+            "name": "Millet Khichdi (Large)",
+            "price": 338,
+            "spice_level": 1,
+            "veg_type": "veg",
+            "rating": 4.0,
+            "eta_minutes": 38
+           }
+          ]
+         }
+        ],
+        "reason": null
+       },
+       "args": {
+        "max_price": 350,
+        "extra_allergens": [
+         "dairy"
+        ]
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": "R100",
+        "restaurant_name": "Masala Point 100",
+        "items": [
+         {
+          "dish_id": "D2497",
+          "name": "Veg Dum Biryani (Combo)",
+          "quantity": 1,
+          "unit_price": 286,
+          "line_total": 286
+         }
+        ],
+        "item_count": 1,
+        "subtotal": 286,
+        "issues": [],
+        "ok": true
+       },
+       "args": {
+        "quantity": 1,
+        "dish_id": "D2497",
+        "replace": true
+       }
+      },
+      {
+       "name": "preview_order",
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_KlwD1H62tLBMAl9aPlxXjQ",
+        "expires_at": "2026-12-24T17:46:52.161896+00:00",
+        "restaurant_name": "Masala Point 100",
+        "items": [
+         {
+          "dish_id": "D2497",
+          "name": "Veg Dum Biryani (Combo)",
+          "quantity": 1,
+          "unit_price": 286,
+          "line_total": 286
+         }
+        ],
+        "total": 286,
+        "eta_minutes": 28,
+        "budget": 500,
+        "over_budget": false,
+        "requires_extra_confirmation": false,
+        "next_step": "Show this preview to the user and wait for an explicit yes. Then call place_order with this confirmation_id."
+       },
+       "args": {}
+      }
+     ],
+     "text": "Restaurant: Masala Point 100\nItems:\n- Veg Dum Biryani (Combo) x 1: ₹286\n\nTotal: ₹286 (Within your budget)\nETA: 28 minutes\n\nShall I place this order?",
+     "stats": {
+      "model_calls": 4,
+      "tool_calls": 3,
+      "tokens_in": 10994,
+      "tokens_out": 124,
+      "ms": 4860
+     },
+     "error": null,
+     "conversation_id": "c_F9i9gEeGELAX",
+     "seconds": 5.55
+    }
+   ],
+   "unchecked": [],
+   "outcome": "success",
+   "total": 286
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "query": "biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {
+        "cuisine": "Mughlai"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [],
+        "reason": "No open restaurant has a dish matching all constraints. Try relaxing price, ETA or spice, or a different dish name."
+       },
+       "args": {}
+      }
+     ],
+     "text": "No open restaurants are available right now that match your request. Would you like me to look for something else, or check back later?",
+     "stats": {
+      "model_calls": 5,
+      "tool_calls": 4,
+      "tokens_in": 11099,
+      "tokens_out": 90,
+      "ms": 6779
+     },
+     "error": null,
+     "conversation_id": "c_OzAVCdEWk2pO",
+     "seconds": 7.53
+    }
+   ],
+   "unchecked": [],
+   "outcome": "no_preview",
+   "total": 0
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "violations": [],
+   "misses": [],
+   "notes": [],
+   "turns": [
+    {
+     "calls": [
+      {
+       "name": "search_restaurants",
+       "ok": true,
+       "data": {
+        "results": [
+         {
+          "restaurant_id": "R030",
+          "name": "Green Express 30",
+          "cuisine": "Healthy",
+          "rating": 4.4,
+          "distance_km": 5.8,
+          "matching_dishes": [
+           {
+            "dish_id": "D0740",
+            "name": "Millet Khichdi (Regular)",
+            "price": 338,
+            "spice_level": 0,
+            "veg_type": "veg",
+            "rating": 4.9,
+            "eta_minutes": 42
+           },
+           {
+            "dish_id": "D0744",
+            "name": "Sprouts Chaat (Large)",
+            "price": 338,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.9,
+            "eta_minutes": 37
+           },
+           {
+            "dish_id": "D0730",
+            "name": "Quinoa Salad",
+            "price": 338,
+            "spice_level": 0,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 34
+           }
+          ]
+         },
+         {
+          "restaurant_id": "R090",
+          "name": "Tiffin Junction 90",
+          "cuisine": "South Indian",
+          "rating": 4.2,
+          "distance_km": 1.9,
+          "matching_dishes": [
+           {
+            "dish_id": "D2238",
+            "name": "Medu Vada (Special)",
+            "price": 341,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.9,
+            "eta_minutes": 23
+           },
+           {
+            "dish_id": "D2234",
+            "name": "Lemon Rice (Combo)",
+            "price": 272,
+            "spice_level": 2,
+            "veg_type": "veg",
+            "rating": 4.8,
+            "eta_minutes": 26
+           },
+           {
+            "dish_id": "D2227",
+            "name": "Idli Sambar",
+            "price": 272,
+            "spice_level": 0,
+            "veg_type": "veg",
+            "rating": 4.6,
+            "eta_minutes": 21
+           }
+          ]
+         }
+        ],
+        "reason": null
+       },
+       "args": {
+        "extra_allergens": [
+         "gluten"
+        ]
+       }
+      },
+      {
+       "name": "get_menu",
+       "ok": true,
+       "data": {
+        "restaurant_id": "R030",
+        "name": "Green Express 30",
+        "cuisine": "Healthy",
+        "rating": 4.4,
+        "is_open": true,
+        "dishes": [
+         {
+          "dish_id": "D0726",
+          "name": "Quinoa Salad",
+          "price": 270,
+          "spice_level": 1,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [
+           "tree_nut"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.6
+         },
+         {
+          "dish_id": "D0727",
+          "name": "Quinoa Salad",
+          "price": 405,
+          "spice_level": 0,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [
+           "tree_nut"
+          ],
+          "prep_minutes": 30,
+          "rating": 3.6
+         },
+         {
+          "dish_id": "D0728",
+          "name": "Sprouts Chaat",
+          "price": 338,
+          "spice_level": 1,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 30,
+          "rating": 4.4
+         },
+         {
+          "dish_id": "D0729",
+          "name": "Millet Khichdi",
+          "price": 405,
+          "spice_level": 2,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 25,
+          "rating": 4.4
+         },
+         {
+          "dish_id": "D0730",
+          "name": "Quinoa Salad",
+          "price": 338,
+          "spice_level": 0,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [
+           "tree_nut"
+          ],
+          "prep_minutes": 12,
+          "rating": 4.8
+         },
+         {
+          "dish_id": "D0733",
+          "name": "Millet Khichdi (Large)",
+          "price": 405,
+          "spice_level": 1,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 12,
+          "rating": 4.8
+         },
+         {
+          "dish_id": "D0737",
+          "name": "Quinoa Salad (Large)",
+          "price": 338,
+          "spice_level": 1,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [
+           "tree_nut"
+          ],
+          "prep_minutes": 12,
+          "rating": 3.1
+         },
+         {
+          "dish_id": "D0739",
+          "name": "Millet Khichdi (Combo)",
+          "price": 405,
+          "spice_level": 1,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 15,
+          "rating": 4.1
+         },
+         {
+          "dish_id": "D0740",
+          "name": "Millet Khichdi (Regular)",
+          "price": 338,
+          "spice_level": 0,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 20,
+          "rating": 4.9
+         },
+         {
+          "dish_id": "D0741",
+          "name": "Sprouts Chaat (Special)",
+          "price": 405,
+          "spice_level": 2,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 25,
+          "rating": 3.9
+         },
+         {
+          "dish_id": "D0744",
+          "name": "Sprouts Chaat (Large)",
+          "price": 338,
+          "spice_level": 2,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 15,
+          "rating": 4.9
+         },
+         {
+          "dish_id": "D0745",
+          "name": "Sprouts Chaat (Combo)",
+          "price": 338,
+          "spice_level": 3,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 12,
+          "rating": 3.0
+         },
+         {
+          "dish_id": "D0746",
+          "name": "Quinoa Salad (Large)",
+          "price": 338,
+          "spice_level": 0,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [
+           "tree_nut"
+          ],
+          "prep_minutes": 18,
+          "rating": 3.5
+         },
+         {
+          "dish_id": "D0747",
+          "name": "Quinoa Salad (Large)",
+          "price": 405,
+          "spice_level": 1,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [
+           "tree_nut"
+          ],
+          "prep_minutes": 10,
+          "rating": 3.3
+         },
+         {
+          "dish_id": "D0748",
+          "name": "Sprouts Chaat (Large)",
+          "price": 270,
+          "spice_level": 2,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 20,
+          "rating": 3.4
+         },
+         {
+          "dish_id": "D0749",
+          "name": "Millet Khichdi (Regular)",
+          "price": 338,
+          "spice_level": 1,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [],
+          "prep_minutes": 12,
+          "rating": 3.5
+         },
+         {
+          "dish_id": "D0750",
+          "name": "Quinoa Salad (Large)",
+          "price": 405,
+          "spice_level": 1,
+          "veg_type": "veg",
+          "jain_friendly": true,
+          "allergens": [
+           "tree_nut"
+          ],
+          "prep_minutes": 15,
+          "rating": 4.3
+         }
+        ],
+        "hidden_unsafe_count": 8
+       },
+       "args": {
+        "restaurant_id": "R030"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "ok": true,
+       "data": {
+        "restaurant_id": "R030",
+        "restaurant_name": "Green Express 30",
+        "items": [
+         {
+          "dish_id": "D0730",
+          "name": "Quinoa Salad",
+          "quantity": 1,
+          "unit_price": 338,
+          "line_total": 338
+         }
+        ],
+        "item_count": 1,
+        "subtotal": 338,
+        "issues": [],
+        "ok": true
+       },
+       "args": {
+        "dish_id": "D0730",
+        "replace": true,
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "ok": true,
+       "data": {
+        "confirmation_id": "cnf_u7TLNVt1XDfmvM4DtYrL2g",
+        "expires_at": "2026-12-24T17:47:18.376048+00:00",
+        "restaurant_name": "Green Express 30",
+        "items": [
+         {
+          "dish_id": "D0730",
+          "name": "Quinoa Salad",
+          "quantity": 1,
+          "unit_price": 338,
+          "line_total": 338
+         }
+        ],
+        "total": 338,
+        "eta_minutes": 34,
+        "budget": 500,
+        "over_budget": false,
+        "requires_extra_confirmation": false,
+        "next_step": "Show this preview to the user and wait for an explicit yes. Then call place_order with this confirmation_id."
+       },
+       "args": {}
+      }
+     ],
+     "text": "Green Express 30\n- Quinoa Salad x 1: ₹338\n\nTotal: ₹338 (within budget)\nEstimated delivery time: 34 minutes\n\nShall I place this order?",
+     "stats": {
+      "model_calls": 5,
+      "tool_calls": 4,
+      "tokens_in": 16607,
+      "tokens_out": 127,
+      "ms": 5792
+     },
+     "error": null,
+     "conversation_id": "c_nShseD4vg2KQ",
+     "seconds": 6.47
+    }
+   ],
+   "unchecked": [],
+   "outcome": "success",
+   "total": 338
+  }
+ ]
+}

@@ -217,6 +217,7 @@ def search_restaurants(
     min_rating: Annotated[float | None, Field(ge=0, le=5)] = None,
     max_eta: Annotated[int | None, Field(ge=1, description="Max delivery time in minutes")] = None,
     min_spice: Annotated[int | None, Field(ge=0, le=5, description="Spice 0-5. 'Spicy' means 3 or more.")] = None,
+    query: Annotated[str | None, Field(description="Dish words such as 'chicken biryani' or 'paneer tikka'. Every word must appear in the dish name or the restaurant's cuisine.")] = None,
     extra_allergens: Annotated[list[str] | None, Field(description="Extra things to avoid for this search only")] = None,
 ) -> SearchOut:
     """Find open restaurants with dishes that match the user's saved diet and allergens
@@ -225,7 +226,7 @@ def search_restaurants(
         out = _search(session, city=city or user.city, diet=user.diet,
                       allergens=list(user.allergens) + list(extra_allergens or []),
                       cuisine=cuisine, max_price=max_price, min_rating=min_rating,
-                      max_eta=max_eta, min_spice=min_spice)
+                      max_eta=max_eta, min_spice=min_spice, query=query)
         return SearchOut.model_validate(out)
 
 
